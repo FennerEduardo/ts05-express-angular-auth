@@ -26,7 +26,7 @@ When('la app Angular realiza una solicitud POST a `\\/api\\/orders`', function (
   return 'pending';
 });
 
-Then('el `authInterceptor` inyecta la cabecera `Authorization: Bearer <token>`', function (this: World) {
+Then('el `authInterceptor` inyecta la cabecera `Authorization: Bearer {}`', function (this: World, _token: string) {
   // Pending (then_el_auth_interceptor_inyecta_la_cabecera_authorization_bearer_token): drive this.aggregate (or the HTTP API) and assert the outcome.
   return 'pending';
 });

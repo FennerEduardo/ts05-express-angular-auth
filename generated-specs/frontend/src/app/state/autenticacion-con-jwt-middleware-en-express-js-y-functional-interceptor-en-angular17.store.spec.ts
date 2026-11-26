@@ -23,4 +23,13 @@ describe('AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngula
     await store.execute('agg-1', 'process_autenticacion_con_jwt_middleware_en_express_js_y_functional_interceptor_en_angular17');
     expect(store.error()).toBe('Command id is required');
   });
+
+  it('loads the items the API reads', async () => {
+    const list = vi.fn().mockResolvedValue({ items: [{ id: 'agg-1', state: 'PENDING', version: 1 }], page: 1, size: 20, total: 1 });
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), { provide: AUTENTICACION_CON_JWT_MIDDLEWARE_EN_EXPRESS_JS_Y_FUNCTIONAL_INTERCEPTOR_EN_ANGULAR17_CLIENT, useValue: { list } }] });
+    const store = TestBed.inject(AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17Store);
+    await store.load();
+    expect(store.items().map(i => i.id)).toEqual(['agg-1']);
+    expect(store.total()).toBe(1);
+  });
 });
