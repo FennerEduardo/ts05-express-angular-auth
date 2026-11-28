@@ -1,14 +1,14 @@
 {
   "version": "2",
-  "cliVersion": "3.5.0",
+  "cliVersion": "3.6.0",
   "features": {
     "features/express_angular_auth.feature": {
       "checksum": "a135c5f549f2ed74f69bfdbacd8a5447f8f6d5efcd1bcd3c95fbf193ec5a8ba0",
       "contracts": {
         "contracts/express-angular-auth/ADR-AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17.md": "23b5ff2aaca12791b9e310f357b99ab5529a795c54e0d6e0010cde26540ce497",
-        "contracts/express-angular-auth/openapi.json": "07a0d915feaca6d4faad09151d39def110798cd9cb2c443b79f6a0dbc5dd251a",
-        "openapi.json": "5c9ea911db246b641eb03c26022a748699b3188066be4375ce260862e5e04c5b",
-        "contracts.ts": "a0b72f9e92000761cc008222568dbf276bcdf9abadc822d12ebd5daa4ea76b3b",
+        "contracts/express-angular-auth/openapi.json": "06bb33ea47d6622e8b9920b08c146dc9203e83e8dcbf2188dc7a52c631c010ca",
+        "openapi.json": "2ca1cb0f26b306785e34b00a5761fd3a2cadf7eff0cdc8e2d916846d6fcc9a50",
+        "contracts.ts": "463605d9063342032e9814bb951e2ce0344b2c12d14504e33f6e104e139d903f",
         "contracts/express-angular-auth/asyncapi.json": "cc3a039e5974337dcb915b28eb118c322f425dcaaa68cd6c5e3c3edba479bc80",
         "asyncapi.json": "256959dc4053e03e98531d55e2745a8ed14d01f124c51b0c25436a71673a7a26"
       }
@@ -25,9 +25,9 @@
     {
       "filePath": ".env.example",
       "type": "config",
-      "checksum": "9d46f81ac710e9ce7a0dcf3339e7807b99d7cca4f93c48dd29f5a411aee70b3b",
+      "checksum": "59c66c8e998a8889fbadb8cfa77650420ca36ac7cdbcf9855b5b9c49efe7e1fe",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-03T13:48:37.219Z"
+      "generatedAt": "2026-11-28T09:47:15.920Z"
     },
     {
       "filePath": "ADR-001-architecture-decisions.md",
@@ -46,9 +46,9 @@
     {
       "filePath": "contracts.ts",
       "type": "contract",
-      "checksum": "a0b72f9e92000761cc008222568dbf276bcdf9abadc822d12ebd5daa4ea76b3b",
+      "checksum": "463605d9063342032e9814bb951e2ce0344b2c12d14504e33f6e104e139d903f",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-26T12:42:21.892Z"
+      "generatedAt": "2026-11-28T09:47:15.920Z"
     },
     {
       "filePath": "contracts/express-angular-auth/ADR-AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17.md",
@@ -67,9 +67,9 @@
     {
       "filePath": "contracts/express-angular-auth/openapi.json",
       "type": "openapi",
-      "checksum": "07a0d915feaca6d4faad09151d39def110798cd9cb2c443b79f6a0dbc5dd251a",
+      "checksum": "06bb33ea47d6622e8b9920b08c146dc9203e83e8dcbf2188dc7a52c631c010ca",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-10-25T05:11:41.637Z"
+      "generatedAt": "2026-11-28T09:47:15.920Z"
     },
     {
       "filePath": "cucumber.js",
@@ -249,16 +249,16 @@
     {
       "filePath": "openapi.json",
       "type": "openapi",
-      "checksum": "5c9ea911db246b641eb03c26022a748699b3188066be4375ce260862e5e04c5b",
+      "checksum": "2ca1cb0f26b306785e34b00a5761fd3a2cadf7eff0cdc8e2d916846d6fcc9a50",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-10-25T05:11:41.637Z"
+      "generatedAt": "2026-11-28T09:47:15.920Z"
     },
     {
       "filePath": "package.json",
       "type": "config",
-      "checksum": "9402c526117f3c3b5e77590b426f4a6b5adba5bec8016fb992634419c2194b20",
+      "checksum": "eb13d1aa7f47de6df92bef9b03f3cf491459e584f2c5cb1ece1048b29ef22e3d",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-26T12:42:21.892Z"
+      "generatedAt": "2026-11-28T09:47:15.920Z"
     },
     {
       "filePath": "prisma/schema.prisma",
@@ -298,23 +298,23 @@
     {
       "filePath": "src/app.spec.ts",
       "type": "test",
-      "checksum": "cb42af970e106df9c4e3cc0ab2b70d41f6df70afd40b2ef4e6b9bf2cda633c04",
+      "checksum": "2c099fe2efbe2241fbabbb6f298f74432e69789f4d83bb01da09812af61212f1",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-10-25T05:11:41.637Z"
+      "generatedAt": "2026-11-28T09:47:15.920Z"
     },
     {
       "filePath": "src/app.ts",
       "type": "test",
-      "checksum": "81a325ea56191087ff26a15cec46e2b320009f13f3609ce4747f4b147d5411a4",
+      "checksum": "e5e74ed03eff419c76a8946d74c0e47d34b88cfbc0b1e4c4c1e59b34cfa91719",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-26T12:42:21.892Z"
+      "generatedAt": "2026-11-28T09:47:15.920Z"
     },
     {
       "filePath": "src/auth/jwt.ts",
       "type": "test",
-      "checksum": "c616076f5310712529a659a165274c8dfa4ee4e739a0346dba430e3412c70e0b",
+      "checksum": "41ab598651025727e3964b0e1df154c565fc590e96042c58969304eff1e2e686",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-26T12:42:21.892Z"
+      "generatedAt": "2026-11-28T09:47:15.920Z"
     },
     {
       "filePath": "src/domain/autenticacion-con-jwt-middleware-en-express-js-y-functional-interceptor-en-angular17.aggregate.spec.ts",
@@ -331,6 +331,13 @@
       "generatedAt": "2026-10-25T05:11:41.637Z"
     },
     {
+      "filePath": "src/http/problem.ts",
+      "type": "test",
+      "checksum": "d2f6bf753cb80ca679f7980fd16ab49c8d6744357e46befee0f04871aabe0b9d",
+      "feature": "features/express_angular_auth.feature",
+      "generatedAt": "2026-11-28T09:47:15.920Z"
+    },
+    {
       "filePath": "src/runtime/broker.ts",
       "type": "test",
       "checksum": "51f7dc0a12cfd87d3f9524dc90c165209d45ade89c1fa84919bcf09f6585bcfa",
@@ -340,16 +347,16 @@
     {
       "filePath": "src/runtime/command-service.ts",
       "type": "test",
-      "checksum": "a172b9cfa7a6de9d879476c526a35e82d3c754b2c8f8fe191619d21ca727a7b6",
+      "checksum": "b7ef07d48f82e72c6401376bc14724850ed63a3ec36a75bbfa3cbfdbd5d15d22",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-26T12:42:21.892Z"
+      "generatedAt": "2026-11-28T09:47:15.920Z"
     },
     {
       "filePath": "src/runtime/contract.ts",
       "type": "test",
-      "checksum": "42cf79ccaa9c84ad681abb8bfb021f86274f856c518c01d840dd42ec317a5182",
+      "checksum": "dcd7b2afe60cbda9ef8307b68d12fba0c76c07e878cae2651a35efc7d1b972e6",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-26T12:42:21.892Z"
+      "generatedAt": "2026-11-28T09:47:15.920Z"
     },
     {
       "filePath": "src/runtime/inbox-consumer.ts",
@@ -366,11 +373,25 @@
       "generatedAt": "2026-11-26T12:42:21.892Z"
     },
     {
+      "filePath": "src/runtime/money.spec.ts",
+      "type": "test",
+      "checksum": "c060d78143119e9c3e9ad4e4898871f2c7f59c563c02c8cb97348189e2b09458",
+      "feature": "features/express_angular_auth.feature",
+      "generatedAt": "2026-11-28T09:47:15.920Z"
+    },
+    {
+      "filePath": "src/runtime/money.ts",
+      "type": "test",
+      "checksum": "c6018e363048b3ed2dfe54e4339f76ecf6867f052bee863835232502b0001e3b",
+      "feature": "features/express_angular_auth.feature",
+      "generatedAt": "2026-11-28T09:47:15.920Z"
+    },
+    {
       "filePath": "src/runtime/otel.ts",
       "type": "test",
-      "checksum": "90294eee6a4ee42f6237db41619438a702ef892afd3a3f85494a80f485b54f3e",
+      "checksum": "c27e6acd8d85b378f7c3fad33d7f7a76c966f32e3834c45f75c7f1104f522e0e",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-10-25T05:11:41.637Z"
+      "generatedAt": "2026-11-28T09:47:15.920Z"
     },
     {
       "filePath": "src/runtime/outbox-relay.ts",
@@ -389,9 +410,9 @@
     {
       "filePath": "src/runtime/schema.ts",
       "type": "test",
-      "checksum": "7d6bcabeb6e11838299ec9cbfef03b28809f57a367b63b6409f3d4a360040b42",
+      "checksum": "29398d1cd3f610a88c54241f92f9e3adb401a12dd7b9f3637b9d49c7bca96c00",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-26T12:42:21.892Z"
+      "generatedAt": "2026-11-28T09:47:15.920Z"
     },
     {
       "filePath": "src/runtime/telemetry.ts",
@@ -410,16 +431,16 @@
     {
       "filePath": "test/integration/autenticacion-con-jwt-middleware-en-express-js-y-functional-interceptor-en-angular17.http.int-spec.ts",
       "type": "test",
-      "checksum": "9c80faea3505a34fca53f5f24c4a59797e0827bc322044204b1caf1360621117",
+      "checksum": "5ead0512791ede312a2f5751a6fdd96cf49e691f186a18cad645597890fb8d70",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-10-25T05:11:41.637Z"
+      "generatedAt": "2026-11-28T09:47:15.920Z"
     },
     {
       "filePath": "test/integration/runtime.int-spec.ts",
       "type": "test",
-      "checksum": "63f86886251e01d03e46092159c7191f49a730791091df63ed61af94f744191b",
+      "checksum": "b1fe3a2bd9ecda8e9dab514de0c26a4eaa4c2188f75af1d4512e874b78139129",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-26T12:42:21.892Z"
+      "generatedAt": "2026-11-28T09:47:15.920Z"
     },
     {
       "filePath": "test/steps/autenticacion-con-jwt-middleware-en-express-js-y-functional-interceptor-en-angular17.steps.ts",

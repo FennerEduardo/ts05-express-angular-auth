@@ -23,7 +23,7 @@ describe('AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngula
     const key = randomUUID();
     const send = () => request(app)
       .post(`/api/v1/autenticacion-con-jwt-middleware-en-express-js-y-functional-interceptor-en-angular17/${id}/process_autenticacion_con_jwt_middleware_en_express_js_y_functional_interceptor_en_angular17`)
-      .set('authorization', `Bearer ${signJwt({ [TENANT_CLAIM]: tenant }, SECRET)}`)
+      .set('authorization', `Bearer ${signJwt({ sub: 'it-user', [TENANT_CLAIM]: tenant }, SECRET)}`)
       .set('idempotency-key', key)
       .set('x-tenant-id', 'someone-else')
       .send({});

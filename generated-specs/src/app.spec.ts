@@ -13,6 +13,7 @@ describe('HTTP API', () => {
     async handle(req) {
       calls.push(req);
       if (req.command === 'does_not_exist') throw new DomainValidationError(`Unknown command ${req.command}`);
+      if (req.idempotencyKey === 'busy') return { status: 'in-progress', aggregateId: req.aggregateId };
       return { status: req.idempotencyKey === 'seen' ? 'replayed' : 'created', aggregateId: req.aggregateId, eventType: 'ProcessAutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17Completed', version: 1 };
     }
   };

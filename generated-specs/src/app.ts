@@ -2,8 +2,15 @@ import express, { NextFunction, Request, Response } from 'express';
 import { DomainValidationError } from './domain/autenticacion-con-jwt-middleware-en-express-js-y-functional-interceptor-en-angular17.aggregate';
 import type { CommandRequest, CommandResult } from './runtime/command-service';
 import { claimsFromAuthorization } from './auth/jwt';
+import { ERROR_STYLE, errorResponse, type ErrorOptions } from './http/problem';
 
 type Caller = { subject?: string; roles: string[]; permissions: string[] };
+
+/** An error response in the service's style (api.errors: RFC 9457 problem, or the 3.x { detail, errors }). */
+function sendProblem(req: Request, res: Response, status: number, detail: string, options: ErrorOptions = {}): void {
+  const { contentType, body } = errorResponse(status, detail, { instance: req.originalUrl, traceparent: req.header('traceparent') ?? undefined, ...options });
+  res.status(status).type(contentType).send(JSON.stringify(body));
+}
 
 /** What the HTTP layer needs from the runtime kernel (CommandService implements it). The reads exist on the PostgreSQL kernel. */
 export interface CommandPort {
@@ -14,14 +21,16 @@ export interface CommandPort {
 
 const STATUS: Record<CommandResult['status'], number> = { created: 202, replayed: 200, 'in-progress': 409 };
 
-/** Domain errors as HTTP: 403 for a missing role, 422 (with the fields) for a broken rule. */
-function sendError(err: unknown, res: Response, next: NextFunction): void {
+/** Domain errors as HTTP: 403 for a missing role, 422 for a broken rule (VALIDATION with the fields, else DOMAIN_RULE). */
+function sendError(err: unknown, req: Request, res: Response, next: NextFunction): void {
   const name = (err as Error)?.name;
-  if (name === 'ForbiddenError') { res.status(403).json({ detail: (err as Error).message }); return; }
+  if (name === 'ForbiddenError') { sendProblem(req, res, 403, (err as Error).message, { code: 'FORBIDDEN' }); return; }
+  // Another owner's aggregate (BOLA): not found, so its existence is not revealed.
+  if (name === 'NotFoundError') { sendProblem(req, res, 404, (err as Error).message, { code: 'NOT_FOUND' }); return; }
   // By name: every feature's domain module declares its own DomainValidationError class.
   if (err instanceof DomainValidationError || name === 'DomainValidationError') {
     const errors = (err as { errors?: unknown }).errors;
-    res.status(422).json({ detail: (err as Error).message, ...(errors ? { errors } : {}) });
+    sendProblem(req, res, 422, (err as Error).message, { code: errors ? 'VALIDATION' : 'DOMAIN_RULE', errors });
     return;
   }
   next(err);
@@ -37,19 +46,19 @@ export function createApp(commands: CommandPort): express.Express {
   });
 
   /** The tenant and roles of the validated token (never a header such as X-Tenant-Id); for a public read, the default tenant. */
-  const who = (req: Request, publicRead = false): { tenantId: string; caller: Caller } | undefined => {
-    const claims = claimsFromAuthorization(req.headers.authorization);
+  const who = async (req: Request, publicRead = false): Promise<{ tenantId: string; caller: Caller } | undefined> => {
+    const claims = await claimsFromAuthorization(req.headers.authorization);
     if (claims) return { tenantId: claims.tenantId, caller: { subject: claims.subject, roles: claims.roles, permissions: claims.permissions } };
     return publicRead ? { tenantId: process.env.GHK_DEFAULT_TENANT ?? 'default', caller: { roles: [], permissions: [] } } : undefined;
   };
-  const unauthorized = (res: Response) => res.status(401).json({ detail: 'A valid bearer token with a tenant is required' });
+  const unauthorized = (req: Request, res: Response) => sendProblem(req, res, 401, 'A valid bearer token with a tenant is required', { code: 'UNAUTHENTICATED' });
 
   // One route per feature of the service; each names its aggregate type and whether its List / Get read is public.
   const routes: [string, string, boolean, boolean][] = [['/api/v1/autenticacion-con-jwt-middleware-en-express-js-y-functional-interceptor-en-angular17', 'AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17', false, false]];
   for (const [route, aggregateType, publicList, publicGet] of routes) {
     app.post(`${route}/:id/:command`, async (req: Request<{ id: string; command: string }>, res: Response, next: NextFunction) => {
-      const auth = who(req);
-      if (!auth) { unauthorized(res); return; }
+      const auth = await who(req);
+      if (!auth) { unauthorized(req, res); return; }
       try {
         const result = await commands.handle({
           tenantId: auth.tenantId,
@@ -61,31 +70,47 @@ export function createApp(commands: CommandPort): express.Express {
           traceparent: req.header('traceparent') ?? undefined,
           caller: auth.caller
         });
+        // RFC 9457: a request still in progress is a problem, not a command result.
+        if (result.status === 'in-progress' && ERROR_STYLE === 'problem') {
+          sendProblem(req, res, 409, 'A request with this Idempotency-Key is still in progress', { code: 'IDEMPOTENCY_IN_PROGRESS' });
+          return;
+        }
         res.status(STATUS[result.status]).json(result);
       } catch (err) {
-        sendError(err, res, next);
+        sendError(err, req, res, next);
       }
     });
     if (commands.list) app.get(route, async (req: Request, res: Response, next: NextFunction) => {
-      const auth = who(req, publicList);
-      if (!auth) { unauthorized(res); return; }
+      const auth = await who(req, publicList);
+      if (!auth) { unauthorized(req, res); return; }
       const { page, size, ...filters } = req.query as Record<string, string>;
       try {
         res.json(await commands.list!(auth.tenantId, aggregateType, filters, Number(page ?? 1), Number(size ?? 20), auth.caller));
       } catch (err) {
-        sendError(err, res, next);
+        sendError(err, req, res, next);
       }
     });
     if (commands.get) app.get(`${route}/:id`, async (req: Request<{ id: string }>, res: Response, next: NextFunction) => {
-      const auth = who(req, publicGet);
-      if (!auth) { unauthorized(res); return; }
+      const auth = await who(req, publicGet);
+      if (!auth) { unauthorized(req, res); return; }
       try {
         const item = await commands.get!(auth.tenantId, aggregateType, req.params.id, auth.caller);
         if (item) res.json(item);
-        else res.status(404).json({ detail: `${aggregateType} ${req.params.id} was not found` });
+        else sendProblem(req, res, 404, `${aggregateType} ${req.params.id} was not found`, { code: 'NOT_FOUND' });
       } catch (err) {
-        sendError(err, res, next);
+        sendError(err, req, res, next);
       }
+    });
+  }
+
+  // RFC 9457 for the rest too: a malformed JSON body (400) and unexpected errors (500, without their message).
+  if (ERROR_STYLE === 'problem') {
+    app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
+      if (res.headersSent) { next(err); return; }
+      const status = (err as { status?: number })?.status;
+      if (status === 400) { sendProblem(req, res, 400, 'The request body is not valid JSON', { code: 'BAD_REQUEST' }); return; }
+      console.error(err);
+      sendProblem(req, res, 500, 'The service could not process the request', { code: 'INTERNAL' });
     });
   }
 
