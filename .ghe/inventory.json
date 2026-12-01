@@ -1,14 +1,14 @@
 {
   "version": "2",
-  "cliVersion": "3.6.0",
+  "cliVersion": "3.7.0",
   "features": {
     "features/express_angular_auth.feature": {
       "checksum": "a135c5f549f2ed74f69bfdbacd8a5447f8f6d5efcd1bcd3c95fbf193ec5a8ba0",
       "contracts": {
-        "contracts/express-angular-auth/ADR-AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17.md": "23b5ff2aaca12791b9e310f357b99ab5529a795c54e0d6e0010cde26540ce497",
+        "contracts/express-angular-auth/ADR-AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17.md": "bf33b53664dc0a8370183af6af0e44d40bf71c3ad87eb848c88002f05d95400b",
         "contracts/express-angular-auth/openapi.json": "06bb33ea47d6622e8b9920b08c146dc9203e83e8dcbf2188dc7a52c631c010ca",
         "openapi.json": "2ca1cb0f26b306785e34b00a5761fd3a2cadf7eff0cdc8e2d916846d6fcc9a50",
-        "contracts.ts": "463605d9063342032e9814bb951e2ce0344b2c12d14504e33f6e104e139d903f",
+        "contracts.ts": "ac421bf10ea01a67afbf37fa6152da0717cb20a989eea21cd28d0dc30521aba1",
         "contracts/express-angular-auth/asyncapi.json": "cc3a039e5974337dcb915b28eb118c322f425dcaaa68cd6c5e3c3edba479bc80",
         "asyncapi.json": "256959dc4053e03e98531d55e2745a8ed14d01f124c51b0c25436a71673a7a26"
       }
@@ -32,9 +32,9 @@
     {
       "filePath": "ADR-001-architecture-decisions.md",
       "type": "other",
-      "checksum": "23b5ff2aaca12791b9e310f357b99ab5529a795c54e0d6e0010cde26540ce497",
+      "checksum": "bf33b53664dc0a8370183af6af0e44d40bf71c3ad87eb848c88002f05d95400b",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-10-25T05:11:41.637Z"
+      "generatedAt": "2026-12-01T23:27:34.223Z"
     },
     {
       "filePath": "asyncapi.json",
@@ -46,16 +46,16 @@
     {
       "filePath": "contracts.ts",
       "type": "contract",
-      "checksum": "463605d9063342032e9814bb951e2ce0344b2c12d14504e33f6e104e139d903f",
+      "checksum": "ac421bf10ea01a67afbf37fa6152da0717cb20a989eea21cd28d0dc30521aba1",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-28T09:47:15.920Z"
+      "generatedAt": "2026-12-01T23:27:34.223Z"
     },
     {
       "filePath": "contracts/express-angular-auth/ADR-AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17.md",
       "type": "other",
-      "checksum": "23b5ff2aaca12791b9e310f357b99ab5529a795c54e0d6e0010cde26540ce497",
+      "checksum": "bf33b53664dc0a8370183af6af0e44d40bf71c3ad87eb848c88002f05d95400b",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-10-25T05:11:41.637Z"
+      "generatedAt": "2026-12-01T23:27:34.223Z"
     },
     {
       "filePath": "contracts/express-angular-auth/asyncapi.json",
@@ -81,16 +81,16 @@
     {
       "filePath": "docker-compose.yml",
       "type": "config",
-      "checksum": "6362c46bdc8627d9cedff2f61a0a718e5bb87df62eb5c4f1cc2f59c9aaecac59",
+      "checksum": "a3dc8be488ef3c11d0fe57b8cd63364caee85860463a450ae5f908cfd809bd3d",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-03T13:48:37.219Z"
+      "generatedAt": "2026-12-01T23:27:34.223Z"
     },
     {
       "filePath": "Dockerfile",
       "type": "test",
-      "checksum": "ba6d4e2e44f89957b1d84e44cbfed8f3b37bc7802db59a9a7db5fe27d2064334",
+      "checksum": "dabc57e70ac65c8e168cdc4457cfd9647397af45d7e98ed976a58db239e5ad42",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-10-25T05:11:41.637Z"
+      "generatedAt": "2026-12-01T23:27:34.223Z"
     },
     {
       "filePath": "features/express_angular_auth.feature",
@@ -333,9 +333,9 @@
     {
       "filePath": "src/http/problem.ts",
       "type": "test",
-      "checksum": "d2f6bf753cb80ca679f7980fd16ab49c8d6744357e46befee0f04871aabe0b9d",
+      "checksum": "55cf11a8edaa4decebe93c346c18449ad2c7714e5362c70cf3f7daba60fb89e4",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-28T09:47:15.920Z"
+      "generatedAt": "2026-12-01T23:27:34.223Z"
     },
     {
       "filePath": "src/runtime/broker.ts",

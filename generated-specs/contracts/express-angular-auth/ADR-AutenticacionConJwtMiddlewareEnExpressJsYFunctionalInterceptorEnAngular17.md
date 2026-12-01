@@ -9,11 +9,11 @@ Project requiring structured implementation matching Gherkin specification.
 ## Decisions
 - **Architecture Style**: Monolith Architecture (MVC / Monolithic) (monolith)
 - **Primary Backend Language**: typescript
-- **Backend Framework**: express (^10.3.0)
-- **ORM / Persistence**: prisma (@prisma/client@^5.10.0)
-- **Validation**: zod (zod@^3.22.4)
+- **Backend Framework**: express (^5.2.0)
+- **ORM / Persistence**: prisma (@prisma/client@^7.10.0)
+- **Validation**: zod (zod@^4.6.7)
 - **Authentication**: jwt-bcrypt (bcrypt cost factor 12, JWT TTL 3600s)
-- **Backend Testing Framework**: vitest (vitest@^1.3.0, @vitest/coverage-v8)
+- **Backend Testing Framework**: vitest (vitest@^4.1.0, @vitest/coverage-v8)
 - **Frontend Framework**: angular
 - **Frontend Language**: javascript
 - **Frontend Bundler**: vite

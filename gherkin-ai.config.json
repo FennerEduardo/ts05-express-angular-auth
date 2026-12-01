@@ -1,4 +1,5 @@
 {
+  "$schema": "https://unpkg.com/gherkin-ai/schemas/config.schema.json",
   "projectName": "express-angular-auth",
   "architecture": "monolith",
   "stack": {
