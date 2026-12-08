@@ -32,7 +32,6 @@ export class SignInComponent {
     this.error.set(null);
     try {
       this.user.set((await signIn(this.email, this.password)).user);
-      location.reload();
     } catch (err) {
       this.error.set(err instanceof Error ? err.message : 'Sign-in failed');
     }
@@ -41,6 +40,5 @@ export class SignInComponent {
   leave(): void {
     signOut();
     this.user.set(undefined);
-    location.reload();
   }
 }
