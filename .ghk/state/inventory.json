@@ -1,4 +1,5 @@
 {
+  "$schema": "https://unpkg.com/gherkin-ai@3.8/schemas/state/inventory.schema.json",
   "version": "2",
   "cliVersion": "3.8.0",
   "features": {
@@ -18,9 +19,9 @@
     {
       "filePath": ".dockerignore",
       "type": "test",
-      "checksum": "24a2d166089e691663ae1f8440d87dcff0d08b861e09b4becd5d1c8d048c8fae",
+      "checksum": "3fdcf0bac93d478fd1de4f893fbd3e6d61935d5a4e0bbe39232f6f5c0d83e34c",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-10-25T05:11:41.637Z"
+      "generatedAt": "2026-12-16T03:43:54.778Z"
     },
     {
       "filePath": ".env.example",
@@ -270,9 +271,9 @@
     {
       "filePath": "prompts/express-angular-auth/brief.md",
       "type": "prompt",
-      "checksum": "518dd500b4bafa9e8f03bafdce965a64f9ca3e7e3f75f8462a7ad9bd620698d8",
+      "checksum": "080ca90a5faeb926c6f0133e832488627c34aa270facd5cfefd9c358bd852d5b",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-12-11T01:42:23.798Z"
+      "generatedAt": "2026-12-16T03:43:54.778Z"
     },
     {
       "filePath": "seed.sql",
@@ -431,9 +432,16 @@
     {
       "filePath": "test/steps/autenticacion-con-jwt-middleware-en-express-js-y-functional-interceptor-en-angular17.steps.ts",
       "type": "test",
-      "checksum": "90e89f7766dd82523ddab5a889cfe76e1e367e1d92ca100d0919e23ba568360a",
+      "checksum": "b0905e80cf638428f79affff02a16ae941cc1af0ba0181dddbf40ed92ecf1a7d",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-26T12:42:21.892Z"
+      "generatedAt": "2026-12-16T03:43:54.778Z"
+    },
+    {
+      "filePath": "test/steps/ghk-api.ts",
+      "type": "test",
+      "checksum": "11804db5f5dc457f9ce13004e3d388297507036ba8d60db68c6b1ad358c4aa77",
+      "feature": "features/express_angular_auth.feature",
+      "generatedAt": "2026-12-16T03:43:54.778Z"
     },
     {
       "filePath": "tsconfig.build.json",
