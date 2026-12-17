@@ -20,9 +20,13 @@ export interface AggregateContract {
   grants?: Record<string, string>;
   /** BOLA: the field that names the owner (@owner:<field>); null when the aggregate belongs to the whole tenant. */
   owner?: string | null;
+  /** Named queries (GET <route>/queries/<name>): their roles, and the field a By<Field> query requires. */
+  queries?: Record<string, OperationContract & { by?: string | null }>;
+  /** Scheduled commands: a five-field cron (UTC) or an interval in ms (runtime/scheduler.ts). */
+  schedules?: { command: string; cron: string | null; everyMs: number | null }[];
 }
 
-export const CONTRACTS: Record<string, AggregateContract> = {"AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17":{"fields":[],"commands":{"process_autenticacion_con_jwt_middleware_en_express_js_y_functional_interceptor_en_angular17":{"fields":[],"roles":[],"permissions":[],"deletes":false}},"list":{"roles":[],"permissions":[],"public":false},"get":{"roles":[],"permissions":[],"public":false},"grants":{},"owner":null}};
+export const CONTRACTS: Record<string, AggregateContract> = {"AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17":{"fields":[],"commands":{"process_autenticacion_con_jwt_middleware_en_express_js_y_functional_interceptor_en_angular17":{"fields":[],"roles":[],"permissions":[],"deletes":false}},"list":{"roles":[],"permissions":[],"public":false},"get":{"roles":[],"permissions":[],"public":false},"grants":{},"owner":null,"queries":{},"schedules":[]}};
 
 /** Who calls: the roles and permissions of the validated token. */
 export interface Caller {

@@ -17,9 +17,11 @@ export interface CommandPort {
   handle(request: CommandRequest): Promise<CommandResult>;
   list?(tenantId: string, aggregateType: string, filters: Record<string, string>, page: number, size: number, caller?: Caller): Promise<unknown>;
   get?(tenantId: string, aggregateType: string, id: string, caller?: Caller): Promise<unknown>;
+  /** A named query of the features (GET <route>/queries/<name>, 3.8.0 PD-05). */
+  query?(tenantId: string, aggregateType: string, name: string, filters: Record<string, string>, page: number, size: number, caller?: Caller): Promise<unknown>;
 }
 
-const STATUS: Record<CommandResult['status'], number> = { created: 202, replayed: 200, 'in-progress': 409 };
+const STATUS: Record<CommandResult['status'], number> = { created: 202, replayed: 200, 'in-progress': 409, 'key-reused': 422 };
 
 /** Domain errors as HTTP: 403 for a missing role, 422 for a broken rule (VALIDATION with the fields, else DOMAIN_RULE). */
 function sendError(err: unknown, req: Request, res: Response, next: NextFunction): void {
@@ -53,9 +55,10 @@ export function createApp(commands: CommandPort): express.Express {
   };
   const unauthorized = (req: Request, res: Response) => sendProblem(req, res, 401, 'A valid bearer token with a tenant is required', { code: 'UNAUTHENTICATED' });
 
-  // One route per feature of the service; each names its aggregate type and whether its List / Get read is public.
-  const routes: [string, string, boolean, boolean][] = [['/api/v1/autenticacion-con-jwt-middleware-en-express-js-y-functional-interceptor-en-angular17', 'AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17', false, false]];
-  for (const [route, aggregateType, publicList, publicGet] of routes) {
+  // One route per feature of the service; each names its aggregate type, whether its List / Get read is public and its
+  // public named queries.
+  const routes: [string, string, boolean, boolean, string[]][] = [['/api/v1/autenticacion-con-jwt-middleware-en-express-js-y-functional-interceptor-en-angular17', 'AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17', false, false, []]];
+  for (const [route, aggregateType, publicList, publicGet, publicQueries] of routes) {
     app.post(`${route}/:id/:command`, async (req: Request<{ id: string; command: string }>, res: Response, next: NextFunction) => {
       const auth = await who(req);
       if (!auth) { unauthorized(req, res); return; }
@@ -75,7 +78,23 @@ export function createApp(commands: CommandPort): express.Express {
           sendProblem(req, res, 409, 'A request with this Idempotency-Key is still in progress', { code: 'IDEMPOTENCY_IN_PROGRESS' });
           return;
         }
+        // 3.8.0 PD-02: the same Idempotency-Key with another body.
+        if (result.status === 'key-reused' && ERROR_STYLE === 'problem') {
+          sendProblem(req, res, 422, 'This Idempotency-Key was used with another request body', { code: 'IDEMPOTENCY_KEY_REUSED' });
+          return;
+        }
         res.status(STATUS[result.status]).json(result);
+      } catch (err) {
+        sendError(err, req, res, next);
+      }
+    });
+    // Named queries (3.8.0 PD-05): the list with the query's own roles; a By<Field> query requires that filter.
+    if (commands.query) app.get(`${route}/queries/:name`, async (req: Request<{ name: string }>, res: Response, next: NextFunction) => {
+      const auth = await who(req, publicQueries.includes(req.params.name));
+      if (!auth) { unauthorized(req, res); return; }
+      const { page, size, ...filters } = req.query as Record<string, string>;
+      try {
+        res.json(await commands.query!(auth.tenantId, aggregateType, req.params.name, filters, Number(page ?? 1), Number(size ?? 20), auth.caller));
       } catch (err) {
         sendError(err, req, res, next);
       }

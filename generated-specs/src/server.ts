@@ -2,6 +2,7 @@ import { randomUUID } from 'crypto';
 import { Pool } from 'pg';
 import { createApp } from './app';
 import { CommandService } from './runtime/command-service';
+import { startScheduler } from './runtime/scheduler';
 import { DEFAULT_TOPOLOGY, brokerConfigured, connectBroker, type Broker } from './runtime/broker';
 import { OutboxRelay } from './runtime/outbox-relay';
 import { migrate, pgConnectionString } from './runtime/schema';
@@ -15,7 +16,10 @@ async function main(): Promise<void> {
   // GHK_MIGRATE=false when a migration job owns the schema.
   if (process.env.GHK_MIGRATE !== 'false') await migrate(pool);
   const port = Number(process.env.PORT) || 3000;
-  const server = createApp(new CommandService(pool)).listen(port, () => console.log(`listening on :${port}`));
+  const service = new CommandService(pool);
+  const server = createApp(service).listen(port, () => console.log(`listening on :${port}`));
+  // Scheduled commands of the features (runtime/scheduler.ts); GHK_SCHEDULER=false turns them off.
+  const stopScheduler = startScheduler(service);
 
   let timer: NodeJS.Timeout | undefined;
   let broker: Broker | undefined;
@@ -38,6 +42,7 @@ async function main(): Promise<void> {
 
   const shutdown = () => {
     if (timer) clearInterval(timer);
+    stopScheduler();
     server.close(() => {
       void Promise.allSettled([broker?.close(), pool.end(), stopTelemetry()]).then(() => process.exit(0));
     });

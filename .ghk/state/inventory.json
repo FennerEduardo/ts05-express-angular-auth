@@ -7,8 +7,8 @@
       "checksum": "a135c5f549f2ed74f69bfdbacd8a5447f8f6d5efcd1bcd3c95fbf193ec5a8ba0",
       "contracts": {
         "contracts/express-angular-auth/ADR-AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17.md": "bf33b53664dc0a8370183af6af0e44d40bf71c3ad87eb848c88002f05d95400b",
-        "contracts/express-angular-auth/openapi.json": "8ade11c696a495c5486bbfd1a6509d6338ee2d288d94f91c3f0573f8ff3fead8",
-        "openapi.json": "ee6fd37dcd73cace58579b3d3f9419ef7b957c69fdd8e26074f2eb6577916a47",
+        "contracts/express-angular-auth/openapi.json": "6dc4983db523e45c0d172abd4c99afe9d500a41eea6ec923a00ef2eb2f8b7201",
+        "openapi.json": "113ae56911e9cacfa99c225be8b8f1205dd99fe5118aab7f142d59b5cc322dec",
         "contracts.ts": "6f5ec10d5a9a47acc767c355d9afd743d73cecb5da7f18e48040d62c9c43f8a8",
         "contracts/express-angular-auth/asyncapi.json": "cc3a039e5974337dcb915b28eb118c322f425dcaaa68cd6c5e3c3edba479bc80",
         "asyncapi.json": "256959dc4053e03e98531d55e2745a8ed14d01f124c51b0c25436a71673a7a26"
@@ -68,9 +68,9 @@
     {
       "filePath": "contracts/express-angular-auth/openapi.json",
       "type": "openapi",
-      "checksum": "8ade11c696a495c5486bbfd1a6509d6338ee2d288d94f91c3f0573f8ff3fead8",
+      "checksum": "6dc4983db523e45c0d172abd4c99afe9d500a41eea6ec923a00ef2eb2f8b7201",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-12-08T06:47:12.119Z"
+      "generatedAt": "2026-12-17T15:05:09.352Z"
     },
     {
       "filePath": "cucumber.js",
@@ -250,9 +250,9 @@
     {
       "filePath": "openapi.json",
       "type": "openapi",
-      "checksum": "ee6fd37dcd73cace58579b3d3f9419ef7b957c69fdd8e26074f2eb6577916a47",
+      "checksum": "113ae56911e9cacfa99c225be8b8f1205dd99fe5118aab7f142d59b5cc322dec",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-12-08T06:47:12.119Z"
+      "generatedAt": "2026-12-17T15:05:09.352Z"
     },
     {
       "filePath": "package.json",
@@ -285,16 +285,16 @@
     {
       "filePath": "src/app.spec.ts",
       "type": "test",
-      "checksum": "2c099fe2efbe2241fbabbb6f298f74432e69789f4d83bb01da09812af61212f1",
+      "checksum": "b3798d6a5254b66376b0be09bbcb9c699904e0f1bfdce4abf574c0dd8fad9222",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-28T09:47:15.920Z"
+      "generatedAt": "2026-12-17T15:05:09.352Z"
     },
     {
       "filePath": "src/app.ts",
       "type": "test",
-      "checksum": "e5e74ed03eff419c76a8946d74c0e47d34b88cfbc0b1e4c4c1e59b34cfa91719",
+      "checksum": "3b85287fbc95a78cb3eb0d9fb6dc520338d0701e8a758878b1dd9df3790025c1",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-28T09:47:15.920Z"
+      "generatedAt": "2026-12-17T15:05:09.352Z"
     },
     {
       "filePath": "src/auth/jwt.ts",
@@ -334,16 +334,16 @@
     {
       "filePath": "src/runtime/command-service.ts",
       "type": "test",
-      "checksum": "e189dfd9e2ebb8564651ce55935b4bc63df1e10e5bb3b9cee068268f2eab8ec2",
+      "checksum": "c2a54f232bed54af2ffc79914d2020609cfed25d18dacafdd990ae84a6cb772f",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-12-11T01:42:23.798Z"
+      "generatedAt": "2026-12-17T15:05:09.352Z"
     },
     {
       "filePath": "src/runtime/contract.ts",
       "type": "test",
-      "checksum": "dcd7b2afe60cbda9ef8307b68d12fba0c76c07e878cae2651a35efc7d1b972e6",
+      "checksum": "bb44f1083a9acb8bbc62ca952a52e9e268aa8a65cbda5a855d7874c59d3f96a6",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-11-28T09:47:15.920Z"
+      "generatedAt": "2026-12-17T15:05:09.352Z"
     },
     {
       "filePath": "src/runtime/inbox-consumer.ts",
@@ -395,6 +395,20 @@
       "generatedAt": "2026-10-25T05:11:41.637Z"
     },
     {
+      "filePath": "src/runtime/scheduler.spec.ts",
+      "type": "test",
+      "checksum": "b636ce0c77b2df78a2536b074a5f1473617b9d39c928c5efb389a4a1b7bee620",
+      "feature": "features/express_angular_auth.feature",
+      "generatedAt": "2026-12-17T15:05:09.352Z"
+    },
+    {
+      "filePath": "src/runtime/scheduler.ts",
+      "type": "test",
+      "checksum": "99307d9bafb048df88ee2a6d5c33c3d557d4b8cd7e965c767a4d8b7cf178e0eb",
+      "feature": "features/express_angular_auth.feature",
+      "generatedAt": "2026-12-17T15:05:09.352Z"
+    },
+    {
       "filePath": "src/runtime/schema.ts",
       "type": "test",
       "checksum": "29398d1cd3f610a88c54241f92f9e3adb401a12dd7b9f3637b9d49c7bca96c00",
@@ -411,9 +425,9 @@
     {
       "filePath": "src/server.ts",
       "type": "test",
-      "checksum": "5d2be8c445c05166dcad87ac88ea0bd8042255b584137b2941ddead3110c60a7",
+      "checksum": "0bc9a90150a25c9a23c65fc31e31796523fcd27e35e502460178a976926fe158",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-10-25T05:11:41.637Z"
+      "generatedAt": "2026-12-17T15:05:09.352Z"
     },
     {
       "filePath": "test/integration/autenticacion-con-jwt-middleware-en-express-js-y-functional-interceptor-en-angular17.http.int-spec.ts",
@@ -425,9 +439,9 @@
     {
       "filePath": "test/integration/runtime.int-spec.ts",
       "type": "test",
-      "checksum": "cc609ec5b7c47ad4de6963c37e7546f6f18106cbc43a21c919b316bf6105461e",
+      "checksum": "d0a8e810b0efa0d80db9f8ee301087df7a1611908205765a3d4772643a798b36",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-12-11T01:42:23.798Z"
+      "generatedAt": "2026-12-17T15:05:09.352Z"
     },
     {
       "filePath": "test/steps/autenticacion-con-jwt-middleware-en-express-js-y-functional-interceptor-en-angular17.steps.ts",
@@ -439,9 +453,9 @@
     {
       "filePath": "test/steps/ghk-api.ts",
       "type": "test",
-      "checksum": "11804db5f5dc457f9ce13004e3d388297507036ba8d60db68c6b1ad358c4aa77",
+      "checksum": "2cff93116d1b1e43273e95de0cce1871a8f23be0c94b2bbc1bfa03580bf933c7",
       "feature": "features/express_angular_auth.feature",
-      "generatedAt": "2026-12-16T03:43:54.778Z"
+      "generatedAt": "2026-12-17T15:05:09.352Z"
     },
     {
       "filePath": "tsconfig.build.json",
