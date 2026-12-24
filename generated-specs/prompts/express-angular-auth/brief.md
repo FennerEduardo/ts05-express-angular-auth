@@ -1,7 +1,5 @@
 # Autenticación con JWT Middleware en Express.js y Functional Interceptor en Angular 17
 
-The developer reads Spanish: write explanations and code comments in Spanish; keep the names the specification uses.
-
 ## Goal
 
 Make the scenarios of `features/express_angular_auth.feature` pass in this typescript/express project. The feature file is the contract: reviewers and `ghk converge` measure the code against it, so behaviour it does not describe is out of scope, and a scenario that only passes with a placeholder does not count.

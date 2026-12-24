@@ -153,7 +153,7 @@ describe('AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngula
     const service = new CommandService(pool, schema);
     await service.handle({ tenantId: 't1', aggregateId: 'read-1', command: COMMAND, payload: PAYLOAD });
     expect(await service.get('t1', 'AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17', 'read-1')).toMatchObject({ id: 'read-1', version: 1, ...VISIBLE });
-    for (const secret of Object.keys(PAYLOAD).filter(k => /^(password|password_confirmation|current_password|new_password|passwd|secret|token|api_key|apikey)$/i.test(k))) expect(await service.get('t1', 'AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17', 'read-1')).not.toHaveProperty(secret);
+    for (const secret of Object.keys(PAYLOAD).filter(k => /^(password|password_?confirmation|current_?password|new_?password|passwd|secret|token|api_?key)$/i.test(k))) expect(await service.get('t1', 'AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17', 'read-1')).not.toHaveProperty(secret);
     expect((await service.list('t1', 'AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17')).items.map(i => i.id)).toContain('read-1');
     expect((await service.list('t2', 'AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17')).total).toBe(0);
     expect(await service.get('t2', 'AutenticacionConJwtMiddlewareEnExpressJsYFunctionalInterceptorEnAngular17', 'read-1')).toBeUndefined();
